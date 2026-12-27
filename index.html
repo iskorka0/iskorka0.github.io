@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>KIRA // СИГНАЛ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── background layers ───────────────────────────────────────── -->
+<canvas id="noise" aria-hidden="true"></canvas>
+<div class="tear" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- ── top status bar ──────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="rec"><i></i>REC</span>
+    <span class="sep">/</span>
+    <span class="scramble" data-scramble="KIRA.SYS">KIRA.SYS</span>
+    <span class="sep hide-sm">/</span>
+    <span class="hide-sm" id="hexstream">0x00F3A9</span>
+  </div>
+  <div class="topbar-right">
+    <span class="hide-sm">СИГНАЛ: <b class="ok">АКТИВЕН</b></span>
+    <span class="sep">/</span>
+    <span id="clock">00:00:00</span>
+  </div>
+</header>
+
+<!-- ── page-turn light edge ────────────────────────────────────── -->
+<div class="turn-edge" id="turn-edge" aria-hidden="true"></div>
+
+<!-- ── boot screen ─────────────────────────────────────────────── -->
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark" data-scramble="KIRA">KIRA</div>
+    <div class="boot-line"><span id="boot-log">ИНИЦИАЛИЗАЦИЯ СИГНАЛА...</span><span class="boot-pct" id="boot-pct">00%</span></div>
+    <div class="boot-bar"><div id="boot-fill"></div></div>
+    <div class="boot-hex" id="boot-hex">▓▒░ 01001100 01001001 01010010 01000001 ░▒▓</div>
+  </div>
+</div>
+
+<!-- ── stage / pages ───────────────────────────────────────────── -->
+<main id="stage">
+
+  <!-- 01 · HOME -->
+  <section class="page active" id="page-home" data-page="home">
+    <div class="home-wrap">
+      <div class="home-head">
+        <div class="eyebrow"><span class="dot"></span> ЛИЧНЫЙ СИГНАЛ / НЕ ШАБЛОН / V.01</div>
+        <div class="hero-type" aria-label="KIRA">
+          <span class="gletter" data-scramble="K">K</span><span class="gletter" data-scramble="I">I</span><span class="gletter" data-scramble="R">R</span><span class="gletter" data-scramble="A">A</span>
+          <span class="hero-slash">//</span>
+        </div>
+        <div class="hero-sub">
+          <span>РАЗРАБОТКА ПРОГРАММ</span>
+          <span class="x">×</span>
+          <span>САЙТОВ БЕЗ «КАК У ВСЕХ»</span>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="home-left">
+          <div class="home-actions">
+            <button class="btn-primary glitch-hover" data-go="projects">
+              <span>СМОТРЕТЬ ПРОЕКТЫ</span><b>→</b>
+            </button>
+            <button class="btn-ghost glitch-hover" data-go="about">КТО ЭТО <b>↗</b></button>
+          </div>
+          <div class="home-meta">
+            <div><small>СТАТУС</small><b>В СЕТИ / КОДИТ</b></div>
+            <div><small>РЕЖИМ</small><b>GLITCH / RAW</b></div>
+            <div><small>ЗВУК</small><b>ТИХИЙ ШУМ</b></div>
+          </div>
+        </div>
+
+        <div class="home-right">
+          <div class="artifact" id="artifact">
+            <div class="artifact-frame">
+              <img src="assets/hero-kira-540.png" alt="KIRA — глитч-арт" id="hero-img">
+              <div class="artifact-rgb" aria-hidden="true"></div>
+              <div class="artifact-cross tl"></div><div class="artifact-cross tr"></div>
+              <div class="artifact-cross bl"></div><div class="artifact-cross br"></div>
+              <div class="artifact-tag">KIRA_01 // ПОМЕХИ</div>
+              <div class="artifact-live"><i></i>LIVE FEED</div>
+            </div>
+            <div class="gif-strip">
+              <img src="assets/kira-glitch.gif" alt="анимированный глитч-артефакт" class="gif-img">
+              <div class="gif-caption">
+                <span class="scramble" data-scramble="LOOP // 24 FPS">LOOP // 24 FPS</span>
+                <small>АРТЕФАКТ В ДВИЖЕНИИ</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · ABOUT -->
+  <section class="page" id="page-about" data-page="about">
+    <div class="inner">
+      <div class="page-head">
+        <div class="page-num">02 / 04</div>
+        <h1 class="big-title" data-scramble="ОБО МНЕ">ОБО МНЕ</h1>
+        <div class="page-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-art">
+          <div class="photo-frame">
+            <img src="assets/about-desk-540.png" alt="Рабочее место разработчика">
+            <div class="photo-stamp">KIRA // РАБОЧИЙ СТОЛ</div>
+          </div>
+          <div class="gif-mini"><img src="assets/kira-glitch.gif" alt="анимация"></div>
+        </div>
+
+        <div class="about-body">
+          <div class="bio-lead">Я — <em>КИРА</em>, разработчик <b>программ и сайтов</b>.<br>Собираю интерфейсы, утилиты и странные вещи, у которых есть характер.</div>
+          <p class="bio-text">Не люблю безопасные шаблоны, одинаковые страницы и «модные» решения без смысла. Лучше сделаю кривовато, но живо: с текстурой, шумом, анимацией и нормальной механикой под капотом.</p>
+          <p class="bio-text">А ещё обожаю играть в разные игры — от инди-экспериментов до тяжёлых AAA-шутеров. Это тоже часть процесса: оттуда приходят идеи для проектов.</p>
+
+          <div class="tags">
+            <span class="tag" data-scramble="САЙТЫ">САЙТЫ</span>
+            <span class="tag" data-scramble="ПРОГРАММЫ">ПРОГРАММЫ</span>
+            <span class="tag" data-scramble="UI / UX">UI / UX</span>
+            <span class="tag" data-scramble="АНИМАЦИИ">АНИМАЦИИ</span>
+            <span class="tag" data-scramble="GAMES">GAMES</span>
+            <span class="tag" data-scramble="КОД">КОД</span>
+          </div>
+
+          <a class="steam-card glitch-hover" href="https://steamcommunity.com/id/MrSaharok/" target="_blank" rel="noopener noreferrer">
+            <div class="steam-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><circle cx="15.6" cy="8.6" r="2.6"/><circle cx="9.1" cy="15.8" r="2.2"/><path d="M13.7 10.6 10.9 14.1M17.7 15.4l-2.7-1.3a3.3 3.3 0 1 0-4.6-1.9"/></svg>
+            </div>
+            <div class="steam-copy">
+              <small>ИГРЫ / ПРОФИЛЬ</small>
+              <b>steamcommunity.com/id/MrSaharok</b>
+              <span>заглянуть в библиотеку ↗</span>
+            </div>
+            <span class="steam-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CONTACT -->
+  <section class="page" id="page-contact" data-page="contact">
+    <div class="inner">
+      <div class="page-head">
+        <div class="page-num">03 / 04</div>
+        <h1 class="big-title" data-scramble="СВЯЗЬ">СВЯЗЬ</h1>
+        <div class="page-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="contact-lead">ЕСТЬ ИДЕЯ,<br>ПРОЕКТ ИЛИ<br><span>ПРОСТО ХОЧЕШЬ ПОГОВОРИТЬ?</span></div>
+          <p class="bio-text">Пиши — отвечаю, когда не залип в редакторе или в очередном забеге. Выбери канал ниже или сформируй сообщение в терминале.</p>
+
+          <div class="channel-list">
+            <a class="channel glitch-hover" href="https://steamcommunity.com/id/MrSaharok/" target="_blank" rel="noopener noreferrer">
+              <small>01 / ИГРЫ И ЧАТ</small><b>STEAM — MrSaharok</b><span>↗</span>
+            </a>
+            <a class="channel glitch-hover" href="https://kira.vibecoder.help" target="_blank" rel="noopener noreferrer">
+              <small>02 / ПЛОЩАДКА</small><b>kira.vibecoder.help</b><span>↗</span>
+            </a>
+            <button class="channel glitch-hover" id="copy-site" type="button">
+              <small>03 / БЫСТРО</small><b>СКОПИРОВАТЬ ССЫЛКУ</b><span id="copy-mark">⧉</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <div class="terminal">
+            <div class="terminal-head">
+              <span>● ● ●</span>
+              <span class="scramble" data-scramble="SIGNAL_COMPILER">SIGNAL_COMPILER</span>
+              <span>TTY/01</span>
+            </div>
+            <div class="terminal-log" id="term-log">
+              <div><span class="t-prompt">&gt;</span> канал открыт. ожидание ввода...</div>
+              <div><span class="t-prompt">&gt;</span> введи сообщение и нажми ENTER</div>
+            </div>
+            <form class="terminal-form" id="term-form">
+              <span class="t-prompt">&gt;</span>
+              <input id="term-input" type="text" autocomplete="off" placeholder="ТВОЁ СООБЩЕНИЕ..." maxlength="180">
+              <button type="submit">ОТПРАВИТЬ ↵</button>
+            </form>
+            <div class="terminal-foot">
+              <span id="term-status">ГОТОВ К ПЕРЕДАЧЕ</span>
+              <span class="blink">_</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · PROJECTS -->
+  <section class="page" id="page-projects" data-page="projects">
+    <div class="inner">
+      <div class="page-head">
+        <div class="page-num">04 / 04</div>
+        <h1 class="big-title" data-scramble="ПРОЕКТЫ">ПРОЕКТЫ</h1>
+        <div class="page-line"></div>
+      </div>
+
+      <div class="table-hint"><span class="dot"></span> НАЖМИ НА СТРОКУ, ЧТОБЫ ОТКРЫТЬ КАРТОЧКУ / СКАЧАТЬ</div>
+
+      <div class="proj-table" id="proj-table" role="list">
+        <div class="proj-thead" aria-hidden="true">
+          <span>№ / НАЗВАНИЕ</span><span>О ЧЁМ</span><span>ВЕС</span><span>ОС</span><span></span>
+        </div>
+        <!-- rows injected by app.js -->
+      </div>
+
+      <div class="proj-foot">
+        <span>АРХИВ ОБНОВЛЯЕТСЯ</span>
+        <span class="scramble" data-scramble="KIRA // BUILD 0.4.2">KIRA // BUILD 0.4.2</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── project detail modal (frosted red) ──────────────────────── -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="red-widget" role="dialog" aria-modal="true" aria-labelledby="mw-title">
+    <div class="widget-grain" aria-hidden="true"></div>
+    <div class="widget-top">
+      <span class="widget-kicker" id="mw-kicker">ПРОЕКТ / 01</span>
+      <button class="widget-close" id="mw-close" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="widget-body">
+      <div class="widget-visual">
+        <img id="mw-img" src="assets/proj-null-540.png" alt="">
+        <div class="widget-visual-tag" id="mw-tag">BUILD // PREVIEW</div>
+      </div>
+      <div class="widget-info">
+        <h2 id="mw-title">KIRA//CORE</h2>
+        <p class="widget-desc" id="mw-desc"></p>
+        <div class="widget-specs" id="mw-specs"></div>
+        <div class="widget-notes" id="mw-notes"></div>
+      </div>
+    </div>
+
+    <div class="widget-bottom">
+      <div class="widget-link">ИСТОЧНИК / ЗАГРУЗКА: <b>kira.vibecoder.help</b></div>
+      <a class="download-btn glitch-hover" id="mw-download" href="https://kira.vibecoder.help" target="_blank" rel="noopener noreferrer">
+        <span>СКАЧАТЬ</span><b>↓ ↗</b>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── bottom frosted dock ─────────────────────────────────────── -->
+<nav class="dock" id="dock" aria-label="Навигация">
+  <div class="dock-pill" id="dock-pill" aria-hidden="true"></div>
+  <button class="dock-btn active" data-go="home" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5V20H3z"/><path d="M9.5 20v-6h5v6"/></svg>
+    <span class="dock-idx">01</span><span class="dock-label">ДОМ</span>
+  </button>
+  <button class="dock-btn" data-go="about" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-4 3.6-6 7.2-6s6.4 2 7.2 6"/></svg>
+    <span class="dock-idx">02</span><span class="dock-label">ОБО МНЕ</span>
+  </button>
+  <button class="dock-btn" data-go="contact" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg>
+    <span class="dock-idx">03</span><span class="dock-label">СВЯЗЬ</span>
+  </button>
+  <button class="dock-btn" data-go="projects" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="7" height="7"/><rect x="13.5" y="4" width="7" height="7"/><rect x="3.5" y="14" width="7" height="6"/><rect x="13.5" y="14" width="7" height="6"/></svg>
+    <span class="dock-idx">04</span><span class="dock-label">ПРОЕКТЫ</span>
+  </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
